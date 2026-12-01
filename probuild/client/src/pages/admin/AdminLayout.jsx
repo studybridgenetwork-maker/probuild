@@ -1,0 +1,33 @@
+import { NavLink, Navigate, Outlet } from 'react-router-dom';
+import { LayoutGrid, Inbox, Users, FileText, Receipt, Hammer, CalendarDays, HardHat, Wrench, Boxes, Truck, Briefcase, Globe, Settings, LogOut } from 'lucide-react';
+import Logo from '../../components/Logo.jsx';
+import { useAuth } from '../../lib/auth.jsx';
+
+const NAV = [
+  ['Pilotage', [['/gestion', 'Tableau de bord', LayoutGrid, true], ['/gestion/demandes', 'Demandes', Inbox]]],
+  ['Commercial', [['/gestion/clients', 'Clients', Users], ['/gestion/devis', 'Devis', FileText], ['/gestion/factures', 'Factures', Receipt]]],
+  ['Terrain', [['/gestion/chantiers', 'Chantiers', Hammer], ['/gestion/planning', 'Planning', CalendarDays], ['/gestion/employes', 'Employés', HardHat], ['/gestion/recrutement', 'Recrutement', Briefcase],
+    ['/gestion/materiel', 'Matériel & engins', Wrench], ['/gestion/stock', 'Matériaux & stock', Boxes], ['/gestion/fournisseurs', 'Fournisseurs', Truck]]],
+  ['Site web', [['/gestion/contenu', 'Contenu du site', Globe], ['/gestion/parametres', 'Paramètres', Settings]]],
+];
+
+export default function AdminLayout() {
+  const { user, ready, logout } = useAuth();
+  if (!ready) return null;
+  if (!user) return <Navigate to="/gestion/connexion" />;
+  return (
+    <div className="admin">
+      <aside>
+        <Logo light />
+        {NAV.map(([title, items]) => (
+          <div key={title}><h6>{title}</h6>
+            {items.map(([to, label, Icon, end]) => <NavLink key={to} to={to} end={end}><Icon size={15} />{label}</NavLink>)}
+          </div>
+        ))}
+        <div className="me"><span className="av">{user.nom?.[0] || 'G'}</span><div><b>{user.nom}</b><small>{user.role === 'admin' ? 'Administrateur' : user.role}</small></div>
+          <button onClick={logout} title="Se déconnecter"><LogOut size={15} /></button></div>
+      </aside>
+      <section className="content"><Outlet /></section>
+    </div>
+  );
+}
