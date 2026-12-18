@@ -3,10 +3,12 @@ import { Link, useParams } from 'react-router-dom';
 import { MapPin, ArrowLeft, CheckCircle2, Paperclip } from 'lucide-react';
 import { api, upload } from '../lib/api.js';
 import { CONTRATS, lignes } from '../lib/labels.js';
+import { useEntreprise } from '../lib/entreprise.js';
 
 const MAX = 5 * 1024 * 1024;
 
 export default function Offre() {
+  const E = useEntreprise();
   const { id } = useParams();
   const spontanee = id === 'spontanee';
   const [offre, setOffre] = useState(null);
@@ -84,7 +86,7 @@ export default function Offre() {
             <input type="file" accept=".pdf,.doc,.docx" onChange={pickFile} hidden /></label>
           <input className="hp" tabIndex="-1" autoComplete="off" value={f.website} onChange={set('website')} aria-hidden="true" />
           <label className="check"><input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
-            J'accepte que Paris Pro Build traite mes données pour étudier ma candidature (RGPD). Je peux demander leur suppression à tout moment.</label>
+            J'accepte que Paris Pro Build traite mes données pour étudier ma candidature. Elles sont conservées {E.conservationCandidatures} et je peux demander leur suppression à tout moment (<Link to="/confidentialite" target="_blank">politique de confidentialité</Link>).</label>
           {err && <p className="error">{err}</p>}
           <button className="btn red block" disabled={sending}>{sending ? 'Envoi…' : 'Envoyer ma candidature'}</button>
         </form>

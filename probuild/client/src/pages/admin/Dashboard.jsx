@@ -34,7 +34,7 @@ export default function Dashboard() {
       </div>
       <div className="panel"><h3>Chantiers en cours</h3>
         {d.chantiers.length ? <table><thead><tr><th>Chantier</th><th>Avancement</th><th>Livraison</th><th>Statut</th></tr></thead><tbody>
-          {d.chantiers.map((c) => <tr key={c.id}><td><b>{c.nom}</b></td><td><div className="bar"><i style={{ width: `${c.avancement_pct}%` }} /></div>{c.avancement_pct} %</td>
+          {d.chantiers.map((c) => <tr key={c.id}><td><b>{c.nom}</b></td><td><div className="abar"><i style={{ width: `${c.avancement_pct}%` }} /></div>{c.avancement_pct} %</td>
             <td>{c.date_fin_prevue ? new Date(c.date_fin_prevue).toLocaleDateString('fr-FR') : '—'}</td><td>{c.statut === 'en_cours' ? 'En cours' : 'Attente matériel'}</td></tr>)}
         </tbody></table> : <p className="muted">Aucun chantier en cours.</p>}</div>
     </>

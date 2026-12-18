@@ -4,6 +4,7 @@ import { z } from 'zod';
 import { pool } from '../db.js';
 import { requireAuth, requireRole } from '../middleware/auth.js';
 import { estimer, TYPES_TRAVAUX } from '../lib/estimation.js';
+import { httpError } from '../lib/numero.js';
 
 const r = Router();
 const publicLimiter = rateLimit({ windowMs: 60 * 60 * 1000, max: 30 });
@@ -52,5 +53,27 @@ r.patch('/:id/statut', requireAuth, requireRole('administratif'), async (req, re
   if (!p.success) return res.status(400).json({ error: 'Statut invalide' });
   await pool.query('UPDATE demandes SET statut = ? WHERE id = ?', [p.data.statut, req.params.id]);
   res.json({ ok: true });
+});
+r.get('/:id', requireAuth, requireRole('administratif'), async (req, res) => {
+  const [[d]] = await pool.query('SELECT * FROM demandes WHERE id = ?', [req.params.id]);
+  if (!d) throw httpError(404, 'Demande introuvable');
+  res.json(d);
+});
+
+// Crée la fiche client à partir de la demande (ou réutilise celle qui existe : même e-mail, sinon même téléphone).
+r.post('/:id/client', requireAuth, requireRole('administratif'), async (req, res) => {
+  const [[d]] = await pool.query('SELECT * FROM demandes WHERE id = ?', [req.params.id]);
+  if (!d) throw httpError(404, 'Demande introuvable');
+  let clientId = d.client_id;
+  if (clientId) { const [[ok]] = await pool.query('SELECT id FROM clients WHERE id=?', [clientId]); if (!ok) clientId = null; }
+  if (!clientId && d.email) { const [[c]] = await pool.query('SELECT id FROM clients WHERE email = ? ORDER BY id LIMIT 1', [d.email]); clientId = c?.id ?? null; }
+  if (!clientId && d.telephone) { const [[c]] = await pool.query('SELECT id FROM clients WHERE telephone = ? ORDER BY id LIMIT 1', [d.telephone]); clientId = c?.id ?? null; }
+  let cree = false;
+  if (!clientId) {
+    const [x] = await pool.query('INSERT INTO clients (nom,email,telephone,adresse) VALUES (?,?,?,?)', [d.nom, d.email, d.telephone, d.code_postal ? `Code postal ${d.code_postal}` : null]);
+    clientId = x.insertId; cree = true;
+  }
+  await pool.query('UPDATE demandes SET client_id=? WHERE id=?', [clientId, d.id]);
+  res.json({ client_id: clientId, cree });
 });
 export default r;

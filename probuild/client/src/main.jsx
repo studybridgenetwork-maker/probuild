@@ -7,6 +7,7 @@ import '@fontsource/inter/600.css';
 import '@fontsource/montserrat/700.css';
 import '@fontsource/montserrat/800.css';
 import './styles.css';
+import './docs.css';
 import App from './App.jsx';
 import { AuthProvider } from './lib/auth.jsx';
 

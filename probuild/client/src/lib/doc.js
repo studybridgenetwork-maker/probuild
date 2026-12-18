@@ -1,0 +1,10 @@
+export const eur = (n) => new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' }).format(Number(n ?? 0));
+export const nb = (n) => new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 2 }).format(Number(n ?? 0));
+export const dateFr = (d) => (d ? new Date(d).toLocaleDateString('fr-FR') : '—');
+export const taux = (t) => `${String(Number(t)).replace('.', ',')} %`;
+export const TAUX = [20, 10, 5.5, 2.1, 0];
+export const ST_DEVIS = { brouillon: 'Brouillon', envoye: 'Envoyé', accepte: 'Accepté', refuse: 'Refusé', expire: 'Expiré' };
+export const ST_FACT = { brouillon: 'Brouillon', envoyee: 'Émise', partiellement_payee: 'Partiellement payée', payee: 'Payée', annulee: 'Annulée' };
+export const TYPES_FACT = { acompte: 'Facture d’acompte', situation: 'Facture de situation', solde: 'Facture de solde', avoir: 'Avoir' };
+export const MODES = { virement: 'Virement', cheque: 'Chèque', carte: 'Carte', especes: 'Espèces' };
+export const inputDate = (d) => (d ? new Date(d).toISOString().slice(0, 10) : '');

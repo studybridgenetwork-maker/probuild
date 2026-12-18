@@ -24,7 +24,7 @@ export default function AdminLayout() {
             {items.map(([to, label, Icon, end]) => <NavLink key={to} to={to} end={end}><Icon size={15} />{label}</NavLink>)}
           </div>
         ))}
-        <div className="me"><span className="av">{user.nom?.[0] || 'G'}</span><div><b>{user.nom}</b><small>{user.role === 'admin' ? 'Administrateur' : user.role}</small></div>
+        <div className="me"><span className="av">{user.nom?.[0] || 'G'}</span><NavLink to="/gestion/compte" title="Mon compte" style={{ color: '#fff', padding: 0, background: 'none' }}><b>{user.nom}</b><small>{user.role === 'admin' ? 'Administrateur' : user.role} · Mon compte</small></NavLink>
           <button onClick={logout} title="Se déconnecter"><LogOut size={15} /></button></div>
       </aside>
       <section className="content"><Outlet /></section>

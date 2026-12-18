@@ -1,0 +1,15 @@
+.legal-page{padding:64px 0 84px;background:#fff}
+.legal-page .wrap{max-width:820px}
+.legal-page h1{font:800 34px 'Montserrat';margin:8px 0 6px;color:var(--navy)}
+.legal-page .maj{color:var(--muted);font-size:13px;margin-bottom:28px}
+.legal-page h2{font:700 20px 'Montserrat';margin:34px 0 10px;color:var(--navy)}
+.legal-page p,.legal-page li{font-size:15px;line-height:1.7;color:#2a3550}
+.legal-page ul{padding-left:20px;margin:8px 0}
+.legal-page dl{display:grid;grid-template-columns:200px 1fr;gap:8px 18px;margin:12px 0;font-size:15px}
+.legal-page dt{color:var(--muted)}.legal-page dd{margin:0;font-weight:500}
+.legal-page table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+.legal-page th{background:var(--bg);text-align:left;padding:9px 11px;font-weight:600}
+.legal-page td{padding:9px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+.legal-page a{color:var(--blue);text-decoration:underline}
+.todo{display:inline;width:auto;background:#fef08a;color:#713f12;padding:1px 6px;border-radius:4px;font-size:.9em}
+@media(max-width:600px){.legal-page dl{grid-template-columns:1fr}.legal-page dt{margin-top:8px}}
