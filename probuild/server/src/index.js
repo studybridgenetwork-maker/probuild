@@ -13,6 +13,7 @@ import factures from './routes/factures.js';
 import ouvrages from './routes/ouvrages.js';
 import parametres, { publicRouter } from './routes/parametres.js';
 import signature from './routes/signature.js';
+import chantiers from './routes/chantiers.js';
 
 const app = express();
 app.set('trust proxy', 1);
@@ -32,6 +33,7 @@ app.use('/api/factures', factures);
 app.use('/api/ouvrages', ouvrages);
 app.use('/api/parametres', parametres);
 app.use('/api/signature', signature);
+app.use('/api/chantiers', chantiers);
 
 app.use((err, _req, res, _next) => {
   if (err.code === 'LIMIT_FILE_SIZE') return res.status(400).json({ error: 'Fichier trop volumineux (5 Mo maximum)' });
