@@ -8,7 +8,7 @@
 
 .ch-badge { display: inline-block; padding: 3px 10px; border-radius: 99px; font-size: 12px; font-weight: 700; background: #e8edf5; color: #334155; white-space: nowrap; }
 .ch-badge.en_cours { background: #dbeafe; color: #1d4ed8; }
-.ch-badge.en_pause { background: #fef3c7; color: #92400e; }
+.ch-badge.attente_materiel { background: #fef3c7; color: #92400e; }
 .ch-badge.termine { background: #dcfce7; color: #166534; }
 .ch-badge.grave, .ch-badge.ouvert { background: #fee2e2; color: #b91c1c; }
 .ch-badge.moyenne { background: #fef3c7; color: #92400e; }

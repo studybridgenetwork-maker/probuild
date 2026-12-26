@@ -22,6 +22,7 @@ function Resume({ c, reload }) {
         <div className="ch-kpi"><small>Client</small><b>{c.client_nom || '—'}</b></div>
         <div className="ch-kpi"><small>Adresse</small><b>{c.adresse || '—'}</b></div>
         <div className="ch-kpi"><small>Chef de chantier</small><b>{c.chef_nom || '—'}</b></div>
+        <div className="ch-kpi"><small>Avancement</small><b>{c.avancement_pct ?? 0} %</b></div>
         <div className="ch-kpi"><small>Début</small><b>{fmtDate(c.date_debut)}</b></div>
         <div className="ch-kpi"><small>Fin prévue</small><b>{fmtDate(c.date_fin_prevue)}</b></div>
         <div className="ch-kpi"><small>Statut</small>

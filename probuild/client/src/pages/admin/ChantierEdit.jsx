@@ -5,7 +5,7 @@ import { useAuth } from '../../lib/auth.jsx';
 import { STATUTS, ROLES } from '../../lib/chantiers.js';
 import '../../chantiers.css';
 
-const VIDE = { nom: '', adresse: '', client_id: '', chef_id: '', statut: 'a_venir', date_debut: '', date_fin_prevue: '', budget: '', notes: '' };
+const VIDE = { nom: '', adresse: '', client_id: '', chef_id: '', statut: 'a_planifier', date_debut: '', date_fin_prevue: '', budget: '', avancement_pct: 0, notes: '' };
 
 export default function ChantierEdit() {
   const { id } = useParams();
@@ -25,7 +25,7 @@ export default function ChantierEdit() {
     if (id) {
       api(`/chantiers/${id}`).then((c) => setF({
         nom: c.nom, adresse: c.adresse || '', client_id: c.client_id || '', chef_id: c.chef_id || '', statut: c.statut,
-        date_debut: c.date_debut || '', date_fin_prevue: c.date_fin_prevue || '', budget: c.budget ?? '', notes: c.notes || '',
+        date_debut: c.date_debut || '', date_fin_prevue: c.date_fin_prevue || '', budget: c.budget ?? '', avancement_pct: c.avancement_pct ?? 0, notes: c.notes || '',
       })).catch((e) => setErr(e.message));
     }
   }, [id, gestion]);
@@ -49,8 +49,8 @@ export default function ChantierEdit() {
           <label>Nom du chantier<input required value={f.nom} onChange={set('nom')} /></label>
           <label>Adresse du chantier<input value={f.adresse} onChange={set('adresse')} /></label>
           <label>Client
-            <select value={f.client_id} onChange={set('client_id')}>
-              <option value="">— Aucun —</option>
+            <select required value={f.client_id} onChange={set('client_id')}>
+              <option value="">— Choisir un client —</option>
               {clients.map((c) => <option key={c.id} value={c.id}>{c.nom}</option>)}
             </select>
           </label>
@@ -66,6 +66,7 @@ export default function ChantierEdit() {
             </select>
           </label>
           <label>Budget prévu (€)<input type="number" min="0" step="0.01" value={f.budget} onChange={set('budget')} /></label>
+          <label>Avancement (%)<input type="number" min="0" max="100" step="1" value={f.avancement_pct} onChange={set('avancement_pct')} /></label>
           <label>Date de début<input type="date" value={f.date_debut} onChange={set('date_debut')} /></label>
           <label>Fin prévue<input type="date" value={f.date_fin_prevue} onChange={set('date_fin_prevue')} /></label>
         </div>

@@ -1,4 +1,4 @@
-export const STATUTS = { a_venir: 'À venir', en_cours: 'En cours', en_pause: 'En pause', termine: 'Terminé' };
+export const STATUTS = { a_planifier: 'À planifier', en_cours: 'En cours', attente_materiel: 'En attente de matériel', termine: 'Terminé' };
 export const CATEGORIES = { materiaux: 'Matériaux', main_oeuvre: "Main-d'œuvre", location: 'Location', autre: 'Autre' };
 export const GRAVITES = { faible: 'Faible', moyenne: 'Moyenne', grave: 'Grave' };
 export const ROLES = { admin: 'Administrateur', administratif: 'Administratif', chef_chantier: 'Chef de chantier', employe: 'Employé' };

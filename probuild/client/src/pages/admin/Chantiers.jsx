@@ -48,13 +48,14 @@ export default function Chantiers() {
         {liste.length === 0 ? <p className="muted">Aucun chantier pour le moment.</p> : (
           <div className="ch-wrap">
             <table className="ch-table">
-              <thead><tr><th>Chantier</th><th>Client</th><th>Statut</th><th>Fin prévue</th><th>Budget</th></tr></thead>
+              <thead><tr><th>Chantier</th><th>Client</th><th>Statut</th><th>Avancement</th><th>Fin prévue</th><th>Budget</th></tr></thead>
               <tbody>
                 {liste.map((c) => (
                   <tr key={c.id}>
                     <td><Link to={`/gestion/chantiers/${c.id}`}>{c.nom}</Link><span className="ch-sub">{c.adresse || ''}</span></td>
                     <td>{c.client_nom || '—'}</td>
                     <td><span className={`ch-badge ${c.statut}`}>{STATUTS[c.statut]}</span></td>
+                    <td>{c.avancement_pct ?? 0} %</td>
                     <td>{fmtDate(c.date_fin_prevue)}</td>
                     <td style={{ minWidth: 150 }}><Budget budget={c.budget} depense={c.depense} /></td>
                   </tr>

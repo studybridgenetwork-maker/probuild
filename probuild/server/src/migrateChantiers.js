@@ -1,21 +1,26 @@
 import { pool } from './db.js';
 
+// La table `chantiers` vient de database/schema.sql (avec budget_ht, avancement_pct, etc.).
+// On ne la recrée pas : on lui ajoute seulement les colonnes dont le module a besoin.
+const [[existe]] = await pool.query("SELECT COUNT(*) n FROM information_schema.tables WHERE table_schema = DATABASE() AND table_name = 'chantiers'");
+if (!existe.n) {
+  console.error("La table `chantiers` n'existe pas : importez d'abord database/schema.sql.");
+  process.exit(1);
+}
+
+const AJOUTS = [
+  ['chef_id', 'INT NULL'],
+  ['notes', 'TEXT NULL'],
+];
+for (const [col, def] of AJOUTS) {
+  const [r] = await pool.query('SHOW COLUMNS FROM chantiers LIKE ?', [col]);
+  if (!r.length) {
+    await pool.query(`ALTER TABLE chantiers ADD COLUMN ${col} ${def}`);
+    console.log(`Colonne ajoutée : chantiers.${col}`);
+  }
+}
+
 const CREATE = [
-  `CREATE TABLE IF NOT EXISTS chantiers (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    nom VARCHAR(160) NOT NULL,
-    adresse VARCHAR(255) NULL,
-    client_id INT NULL,
-    devis_id INT NULL,
-    chef_id INT NULL,
-    statut ENUM('a_venir','en_cours','en_pause','termine') NOT NULL DEFAULT 'a_venir',
-    date_debut DATE NULL,
-    date_fin_prevue DATE NULL,
-    budget DECIMAL(12,2) NOT NULL DEFAULT 0,
-    notes TEXT NULL,
-    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    INDEX (client_id), INDEX (chef_id), INDEX (statut)
-  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`,
   `CREATE TABLE IF NOT EXISTS chantier_equipe (
     chantier_id INT NOT NULL,
     user_id INT NOT NULL,
@@ -66,7 +71,6 @@ const CREATE = [
     FOREIGN KEY (chantier_id) REFERENCES chantiers(id) ON DELETE CASCADE
   ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`,
 ];
-
 for (const sql of CREATE) await pool.query(sql);
 console.log('Migration chantiers terminée.');
 await pool.end();

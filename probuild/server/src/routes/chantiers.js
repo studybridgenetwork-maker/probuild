@@ -11,9 +11,9 @@ import { httpError } from '../lib/numero.js';
 
 const UPLOADS = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../uploads/chantiers');
 const EXT = { 'image/jpeg': '.jpg', 'image/png': '.png', 'image/webp': '.webp' };
-const STATUTS = ['a_venir', 'en_cours', 'en_pause', 'termine'];
+const STATUTS = ['a_planifier', 'en_cours', 'attente_materiel', 'termine'];
 const ID = '/:id(\\d+)';
-const COLS = `c.id, c.nom, c.adresse, c.client_id, c.chef_id, c.statut, c.budget, c.notes,
+const COLS = `c.id, c.nom, c.adresse, c.client_id, c.chef_id, c.statut, c.budget_ht budget, c.avancement_pct, c.notes,
   DATE_FORMAT(c.date_debut, '%Y-%m-%d') date_debut, DATE_FORMAT(c.date_fin_prevue, '%Y-%m-%d') date_fin_prevue`;
 
 const r = Router();
@@ -46,15 +46,17 @@ const lire = (schema, body) => {
   return p.data;
 };
 
+const idReq = z.preprocess((v) => Number(v), z.number({ invalid_type_error: 'Client obligatoire' }).int().positive('Client obligatoire'));
 const chantierSchema = z.object({
   nom: z.string().trim().min(2).max(160),
   adresse: texte(255),
-  client_id: idOpt,
+  client_id: idReq,
   chef_id: idOpt,
-  statut: z.enum(STATUTS).default('a_venir'),
+  statut: z.enum(STATUTS).default('a_planifier'),
   date_debut: dateOpt,
   date_fin_prevue: dateOpt,
   budget: z.preprocess((v) => (nul(v) === null ? 0 : Number(v)), z.number().min(0).max(1e9)),
+  avancement_pct: z.preprocess((v) => (nul(v) === null ? 0 : Number(v)), z.number().int().min(0).max(100)),
   notes: texte(5000),
 });
 const depenseSchema = z.object({
@@ -97,16 +99,16 @@ r.get('/', async (req, res) => {
      LEFT JOIN clients cl ON cl.id = c.client_id
      LEFT JOIN users u ON u.id = c.chef_id
      ${where.length ? 'WHERE ' + where.join(' AND ') : ''}
-     ORDER BY FIELD(c.statut, 'en_cours', 'en_pause', 'a_venir', 'termine'), c.nom LIMIT 500`, params);
+     ORDER BY FIELD(c.statut, 'en_cours', 'attente_materiel', 'a_planifier', 'termine'), c.nom LIMIT 500`, params);
   res.json(rows.map((x) => (req.gestion || x.chef_id === req.me.id ? x : { ...x, budget: null, depense: null })));
 });
 
 r.post('/', gestionSeule, async (req, res) => {
   const d = lire(chantierSchema, req.body);
   const [ins] = await pool.query(
-    `INSERT INTO chantiers (nom, adresse, client_id, chef_id, statut, date_debut, date_fin_prevue, budget, notes)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-    [d.nom, d.adresse, d.client_id, d.chef_id, d.statut, d.date_debut, d.date_fin_prevue, d.budget, d.notes]);
+    `INSERT INTO chantiers (nom, adresse, client_id, chef_id, statut, date_debut, date_fin_prevue, budget_ht, avancement_pct, notes)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    [d.nom, d.adresse, d.client_id, d.chef_id, d.statut, d.date_debut, d.date_fin_prevue, d.budget, d.avancement_pct, d.notes]);
   res.status(201).json({ id: ins.insertId });
 });
 
@@ -144,8 +146,8 @@ r.get(ID, async (req, res) => {
 r.put(ID, gestionSeule, async (req, res) => {
   const d = lire(chantierSchema, req.body);
   await pool.query(
-    `UPDATE chantiers SET nom=?, adresse=?, client_id=?, chef_id=?, statut=?, date_debut=?, date_fin_prevue=?, budget=?, notes=? WHERE id=?`,
-    [d.nom, d.adresse, d.client_id, d.chef_id, d.statut, d.date_debut, d.date_fin_prevue, d.budget, d.notes, req.ch.id]);
+    `UPDATE chantiers SET nom=?, adresse=?, client_id=?, chef_id=?, statut=?, date_debut=?, date_fin_prevue=?, budget_ht=?, avancement_pct=?, notes=? WHERE id=?`,
+    [d.nom, d.adresse, d.client_id, d.chef_id, d.statut, d.date_debut, d.date_fin_prevue, d.budget, d.avancement_pct, d.notes, req.ch.id]);
   res.json({ ok: true });
 });
 
