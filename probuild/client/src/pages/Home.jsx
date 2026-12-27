@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ShieldCheck, Clock, HardHat, ArrowRight, Home as HomeIcon, Bath, Hammer, BrickWall, Layers, Paintbrush } from 'lucide-react';
+import { ShieldCheck, Clock, HardHat, ArrowRight, Home as HomeIcon, Bath, Hammer, BrickWall, Layers, Paintbrush, Key } from 'lucide-react';
 import { api, euro } from '../lib/api.js';
 
 export const TYPES = [
@@ -10,6 +10,12 @@ export const TYPES = [
   { id: 'extension', label: 'Extension', sub: 'Surélévation, véranda', icon: Hammer },
   { id: 'maconnerie', label: 'Maçonnerie', sub: 'Murs, dalles, ouvertures', icon: BrickWall },
   { id: 'toiture', label: 'Toiture & façade', sub: 'Couverture, ravalement', icon: Layers },
+];
+
+// Cartes « Nos savoir-faire » : les types de travaux + une offre clé en main (renvoie vers le formulaire de devis)
+const SERVICES = [
+  ...TYPES,
+  { id: 'cle_en_main', label: 'Conception, suivi, réalisation', sub: 'Dossier clé en main', icon: Key, to: '/devis' },
 ];
 
 function Estimation() {
@@ -58,7 +64,7 @@ export default function Home() {
       <section className="hero"><div className="wrap hero-grid">
         <div>
           <span className="eyebrow">Rénovation · Construction · Paris</span>
-          <h1>Confiez-nous vos projets de <u>rénovation.</u></h1>
+          <h1>Entreprise générale du bâtiment <u>tous corps d’état (TCE)</u></h1>
           <p className="lead">Appartements, maisons, locaux professionnels : une seule équipe, du premier rendez-vous à la remise des clés. Planning tenu, chantier propre, prix annoncé.</p>
           <div className="row"><Link to="/devis" className="btn red lg">Demander un devis gratuit <ArrowRight size={16} /></Link><a href="#realisations" className="btn outline lg">Voir nos réalisations</a></div>
           <ul className="badges"><li><ShieldCheck size={16} /> Garantie décennale</li><li><Clock size={16} /> Devis sous 48 h</li><li><HardHat size={16} /> Artisans qualifiés</li></ul>
@@ -72,8 +78,8 @@ export default function Home() {
 
       <section id="services" className="section"><div className="wrap">
         <span className="eyebrow dark">Nos savoir-faire</span><h2>Tous les corps de métier, un seul interlocuteur</h2>
-        <div className="cards">{TYPES.map(({ id, label, sub, icon: I }) => (
-          <Link to={`/devis?type=${id}`} key={id} className="card svc"><span className="ico"><I size={20} /></span><h4>{label}</h4><p>{sub}</p><em>En savoir plus <ArrowRight size={13} /></em></Link>
+        <div className="cards">{SERVICES.map(({ id, label, sub, icon: I, to }) => (
+          <Link to={to || `/devis?type=${id}`} key={id} className="card svc"><span className="ico"><I size={20} /></span><h4>{label}</h4><p>{sub}</p><em>En savoir plus <ArrowRight size={13} /></em></Link>
         ))}</div>
       </div></section>
 

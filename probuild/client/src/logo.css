@@ -1,0 +1,8 @@
+.logo-img { display: block; height: 58px; width: auto; }
+.login .logo-img { height: 120px; margin: 0 auto 8px; }
+.admin aside .logo-img { height: 120px; margin: 4px auto 12px; }
+footer .logo-img { height: 96px; }
+@media (max-width: 640px) {
+  .logo-img { height: 46px; }
+  .login .logo-img { height: 100px; }
+}

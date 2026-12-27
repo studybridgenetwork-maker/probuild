@@ -1,8 +1,12 @@
+import '../logo.css';
+
+// Logo Pro Build Paris. `light` = version blanche pour les fonds sombres (menu admin, pied de page).
 export default function Logo({ light = false }) {
   return (
-    <span className={`logo ${light ? 'light' : ''}`}>
-      <img src="/logo-icon.png" alt="" />
-      <span><b>PARIS</b><i>PRO BUILD</i></span>
-    </span>
+    <img
+      className="logo-img"
+      src={light ? '/logo-probuild-clair.png' : '/logo-probuild.png'}
+      alt="Pro Build Paris, bâtir un avenir durable"
+    />
   );
 }

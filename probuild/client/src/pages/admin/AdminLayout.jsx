@@ -1,5 +1,5 @@
-import { NavLink, Navigate, Outlet } from 'react-router-dom';
-import { LayoutGrid, Inbox, Users, FileText, Receipt, Hammer, CalendarDays, HardHat, Wrench, Boxes, Truck, Briefcase, Globe, Settings, LogOut } from 'lucide-react';
+import { Link, NavLink, Navigate, Outlet } from 'react-router-dom';
+import { LayoutGrid, Inbox, Users, FileText, Receipt, Hammer, CalendarDays, HardHat, Wrench, Boxes, Truck, Briefcase, Globe, Settings, LogOut, ExternalLink } from 'lucide-react';
 import Logo from '../../components/Logo.jsx';
 import { useAuth } from '../../lib/auth.jsx';
 
@@ -8,7 +8,7 @@ const NAV = [
   ['Commercial', [['/gestion/clients', 'Clients', Users], ['/gestion/devis', 'Devis', FileText], ['/gestion/factures', 'Factures', Receipt]]],
   ['Terrain', [['/gestion/chantiers', 'Chantiers', Hammer], ['/gestion/planning', 'Planning', CalendarDays], ['/gestion/employes', 'Employés', HardHat], ['/gestion/recrutement', 'Recrutement', Briefcase],
     ['/gestion/materiel', 'Matériel & engins', Wrench], ['/gestion/stock', 'Matériaux & stock', Boxes], ['/gestion/fournisseurs', 'Fournisseurs', Truck]]],
-  ['Site web', [['/gestion/contenu', 'Contenu du site', Globe], ['/gestion/parametres', 'Paramètres', Settings]]],
+  ['Site web', [['/', 'Voir le site', ExternalLink], ['/gestion/contenu', 'Contenu du site', Globe], ['/gestion/parametres', 'Paramètres', Settings]]],
 ];
 
 export default function AdminLayout() {
@@ -18,7 +18,7 @@ export default function AdminLayout() {
   return (
     <div className="admin">
       <aside>
-        <Logo light />
+        <Link to="/" title="Retour au site"><Logo light /></Link>
         {NAV.map(([title, items]) => (
           <div key={title}><h6>{title}</h6>
             {items.map(([to, label, Icon, end]) => <NavLink key={to} to={to} end={end}><Icon size={15} />{label}</NavLink>)}
