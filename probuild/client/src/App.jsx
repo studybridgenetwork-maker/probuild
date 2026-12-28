@@ -16,6 +16,8 @@ import ChantierEdit from './pages/admin/ChantierEdit.jsx';
 import ChantierDetail from './pages/admin/ChantierDetail.jsx';
 import Employes from './pages/admin/Employes.jsx';
 import Materiel from './pages/admin/Materiel.jsx';
+import Stock from './pages/admin/Stock.jsx';
+import Fournisseurs from './pages/admin/Fournisseurs.jsx';
 import Planning from './pages/admin/Planning.jsx';
 import DevisListe from './pages/admin/DevisListe.jsx';
 import DevisEdit from './pages/admin/DevisEdit.jsx';
@@ -55,6 +57,8 @@ export default function App() {
         <Route path="planning" element={<Planning />} />
         <Route path="employes" element={<Employes />} />
         <Route path="materiel" element={<Materiel />} />
+        <Route path="stock" element={<Stock />} />
+        <Route path="fournisseurs" element={<Fournisseurs />} />
         <Route path="devis" element={<DevisListe />} />
         <Route path="devis/nouveau" element={<DevisEdit />} />
         <Route path="devis/:id" element={<DevisVue />} />
@@ -63,7 +67,7 @@ export default function App() {
         <Route path="factures/:id" element={<FactureDetail />} />
         <Route path="compte" element={<Compte />} />
         <Route path="parametres" element={<Parametres />} />
-        {['stock', 'fournisseurs', 'contenu'].map((p) => (
+        {['contenu'].map((p) => (
           <Route key={p} path={p} element={<Bientot />} />
         ))}
       </Route>

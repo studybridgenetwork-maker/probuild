@@ -17,6 +17,8 @@ import chantiers from './routes/chantiers.js';
 import employes from './routes/employes.js';
 import planning from './routes/planning.js';
 import equipements from './routes/equipements.js';
+import stock from './routes/stock.js';
+import fournisseurs from './routes/fournisseurs.js';
 
 const app = express();
 app.set('trust proxy', 1);
@@ -40,6 +42,8 @@ app.use('/api/chantiers', chantiers);
 app.use('/api/employes', employes);
 app.use('/api/planning', planning);
 app.use('/api/equipements', equipements);
+app.use('/api/stock', stock);
+app.use('/api/fournisseurs', fournisseurs);
 
 app.use((err, _req, res, _next) => {
   if (err.code === 'LIMIT_FILE_SIZE') return res.status(400).json({ error: 'Fichier trop volumineux (5 Mo maximum)' });
