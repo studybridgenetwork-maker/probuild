@@ -14,6 +14,8 @@ import Clients from './pages/admin/Clients.jsx';
 import Chantiers from './pages/admin/Chantiers.jsx';
 import ChantierEdit from './pages/admin/ChantierEdit.jsx';
 import ChantierDetail from './pages/admin/ChantierDetail.jsx';
+import Employes from './pages/admin/Employes.jsx';
+import Planning from './pages/admin/Planning.jsx';
 import DevisListe from './pages/admin/DevisListe.jsx';
 import DevisEdit from './pages/admin/DevisEdit.jsx';
 import DevisVue from './pages/admin/DevisVue.jsx';
@@ -49,6 +51,8 @@ export default function App() {
         <Route path="chantiers/nouveau" element={<ChantierEdit />} />
         <Route path="chantiers/:id" element={<ChantierDetail />} />
         <Route path="chantiers/:id/modifier" element={<ChantierEdit />} />
+        <Route path="planning" element={<Planning />} />
+        <Route path="employes" element={<Employes />} />
         <Route path="devis" element={<DevisListe />} />
         <Route path="devis/nouveau" element={<DevisEdit />} />
         <Route path="devis/:id" element={<DevisVue />} />
@@ -57,7 +61,7 @@ export default function App() {
         <Route path="factures/:id" element={<FactureDetail />} />
         <Route path="compte" element={<Compte />} />
         <Route path="parametres" element={<Parametres />} />
-        {['planning', 'employes', 'materiel', 'stock', 'fournisseurs', 'contenu'].map((p) => (
+        {['materiel', 'stock', 'fournisseurs', 'contenu'].map((p) => (
           <Route key={p} path={p} element={<Bientot />} />
         ))}
       </Route>
