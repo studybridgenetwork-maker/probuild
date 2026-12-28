@@ -6,7 +6,7 @@ import { STATUTS_EMP, iso, ajouterJours, fmt } from '../../lib/planning.js';
 import '../../chantiers.css';
 import '../../planning.css';
 
-const VIDE = { nom: '', poste: '', statut: 'cdi', equipe: '', telephone: '', user_id: '', actif: 1 };
+const VIDE = { nom: '', poste: '', statut: '', equipe: '', telephone: '', user_id: '', actif: 1 };
 
 function Habilitations({ emp }) {
   const [liste, setListe] = useState([]);
@@ -65,7 +65,7 @@ export default function Employes() {
   const save = async (e) => {
     e.preventDefault(); setErr('');
     try {
-      const body = { nom: edit.nom, poste: edit.poste || '', statut: edit.statut, equipe: edit.equipe || '', telephone: edit.telephone || '', user_id: edit.user_id || '', actif: edit.actif ? 1 : 0 };
+      const body = { nom: edit.nom, poste: edit.poste || '', statut: edit.statut || '', equipe: edit.equipe || '', telephone: edit.telephone || '', user_id: edit.user_id || '', actif: edit.actif ? 1 : 0 };
       await api(edit.id ? `/employes/${edit.id}` : '/employes', { method: edit.id ? 'PUT' : 'POST', body });
       setEdit(null); load();
     } catch (e2) { setErr(e2.message); }
@@ -89,7 +89,7 @@ export default function Employes() {
             <label>Nom et prénom<input required value={edit.nom} onChange={f('nom')} /></label>
             <label>Poste<input value={edit.poste || ''} onChange={f('poste')} placeholder="Maçon, électricien, chef d’équipe…" /></label>
             <label>Contrat
-              <select value={edit.statut} onChange={f('statut')}>{Object.entries(STATUTS_EMP).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
+              <select value={edit.statut || ''} onChange={f('statut')}><option value="">— Non précisé —</option>{Object.entries(STATUTS_EMP).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
             </label>
             <label>Équipe<input value={edit.equipe || ''} onChange={f('equipe')} placeholder="Équipe A…" /></label>
             <label>Téléphone<input value={edit.telephone || ''} onChange={f('telephone')} /></label>
@@ -125,7 +125,7 @@ export default function Employes() {
                   {liste.map((e) => (
                     <tr key={e.id}>
                       <td><b>{e.nom}</b><span className="ch-sub">{e.poste || ''}</span></td>
-                      <td>{STATUTS_EMP[e.statut]}</td>
+                      <td>{STATUTS_EMP[e.statut] || '—'}</td>
                       <td>{e.equipe || '—'}</td>
                       <td>{e.telephone || '—'}</td>
                       <td>

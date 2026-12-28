@@ -3,7 +3,7 @@ import { z } from 'zod';
 import { pool } from '../db.js';
 import { requireAuth } from '../middleware/auth.js';
 import { httpError } from '../lib/numero.js';
-import { chargerUtilisateur, gestionSeule, voitToutSeul, idOpt, dateOpt, texte, lire } from '../lib/droits.js';
+import { chargerUtilisateur, gestionSeule, voitToutSeul, nul, idOpt, dateOpt, texte, lire } from '../lib/droits.js';
 
 const r = Router();
 r.use(requireAuth, chargerUtilisateur);
@@ -11,7 +11,7 @@ r.use(requireAuth, chargerUtilisateur);
 const schema = z.object({
   nom: z.string().trim().min(2).max(120),
   poste: texte(80),
-  statut: z.enum(['cdi', 'cdd', 'interim', 'sous_traitant']).default('cdi'),
+  statut: z.preprocess(nul, z.enum(['cdi', 'cdd', 'interim', 'sous_traitant']).nullable()), // contrat facultatif
   telephone: texte(40),
   equipe: texte(40),
   user_id: idOpt,
